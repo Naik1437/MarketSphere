@@ -101,3 +101,5 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   console.error("[api] unhandled error:", err instanceof Error ? err.message : err);
   res.status(500).json({ error: "Internal server error" });
 });
+
+export default app;
