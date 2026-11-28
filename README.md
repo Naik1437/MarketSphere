@@ -88,3 +88,11 @@ The idempotent seed script (`apps/api/prisma/seed.ts`) initializes 7 demo accoun
 ## Final assessment submission
 
 See `docs/FINAL_SUBMISSION_CHECKLIST.md` for the evidence map, external configuration blockers, and evaluator demonstration sequence. Runtime incident and restore claims require the CI `assessment-runtime-evidence` artifact; local simulation mode is not presented as external-provider success.
+
+### Live deployment and verification
+
+- Storefront: https://marketsphere-eta.vercel.app
+- API: https://marketsphere-api-three.vercel.app/health
+- Python engine: https://marketsphere-python-engine.vercel.app/health
+
+On 29 November 2026 (India time), a synthetic customer checkout returned HTTP 201; the Python production request log recorded a successful pricing POST during that checkout. The storefront requested recommendations from the Python service successfully. The user subsequently reported manual local verification of all six Docker containers and BullMQ reservation expiry: PostgreSQL contained 58 `EXPIRED` reservations, and `StockLedger` showed positive `RELEASE` movements with expiry idempotency keys approximately 15 minutes after reservation. Earlier transaction timeout and lock errors were followed by successful processing. These observations were supplied by the user and were not independently rerun in this workspace. The worker is verified locally, not deployed remotely. See `docs/FINAL_SUBMISSION_CHECKLIST.md` for the recording sequence and other evidence boundaries.
