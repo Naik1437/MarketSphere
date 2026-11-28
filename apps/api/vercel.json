@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "npm ci --include=dev",
-  "buildCommand": "npm run build && if [ \"$VERCEL_ENV\" = \"preview\" ] && [ \"$VERCEL_GIT_COMMIT_REF\" = \"feat/standalone-api-build-deps\" ]; then npx prisma migrate deploy && npx prisma db seed; fi"
+  "buildCommand": "npm run build"
 }
