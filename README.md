@@ -2,7 +2,15 @@
 
 Multi-Vendor Commerce, Inventory & Order Platform.
 
-> **Status**: Integrated project foundation initialized (assessments A01–A15 not yet implemented).
+> **Status (3 December 2026):** Integrated multi-role commerce application with implemented catalog, inventory, orders, checkout, returns and warehouse/support workflows. The automated assessment verifier and local container tests provide evidence; remaining external-provider and deployment gaps are listed below.
+
+## Evaluator verification
+
+- **Verified baseline:** [GitHub Actions run 46195460365](https://github.com/Naik1437/MarketSphere/actions/runs/46195460365) passed on commit `45d1901`.
+- **Current checks:** [GitHub Actions](https://github.com/Naik1437/MarketSphere/actions).
+- CI passed frontend, API, Python, security, browser, integrated assessment runtime and GHCR image publishing jobs. GitHub staging/production deploy jobs were skipped; do not treat image publication as a live release.
+- On 3 December the public storefront, API health (database and Redis) and Python health all returned HTTP 200. The background worker has local evidence only, as detailed below.
+- [Final submission checklist](docs/FINAL_SUBMISSION_CHECKLIST.md) records the assessment evidence and remaining boundaries.
 
 ## Architecture Overview
 
